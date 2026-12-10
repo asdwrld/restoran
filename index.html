@@ -1,44 +1,631 @@
 
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>La Maison — Премиальный ресторан</title>
+    <title>La Maison | Премиальный ресторан</title>
 
-    <meta name="description" content="La Maison — ресторан европейской кухни. Изысканные блюда, уютная атмосфера и высокий уровень обслуживания.">
+    <meta name="description"
+        content="La Maison — премиальный ресторан европейской кухни.">
 
-    <link rel="stylesheet" href="style.css">
+    <style>
+
+        /* =========================
+           ОСНОВНЫЕ НАСТРОЙКИ
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --gold: #c9a45c;
+            --black: #0b0b0b;
+            --dark: #151515;
+            --white: #f5f1e8;
+            --gray: #a7a7a7;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: Georgia, serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+
+        /* =========================
+           ШАПКА САЙТА
+        ========================= */
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            height: 85px;
+            padding: 0 8%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            background: rgba(8, 8, 8, 0.96);
+            border-bottom: 1px solid #332a1b;
+            backdrop-filter: blur(15px);
+        }
+
+        .logo {
+            color: white;
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 5px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .navigation {
+            display: flex;
+            gap: 30px;
+        }
+
+        .navigation a {
+            color: #ddd;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .navigation a:hover {
+            color: var(--gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+
+        /* =========================
+           КНОПКИ
+        ========================= */
+
+        .gold-button {
+            display: inline-block;
+            padding: 17px 35px;
+
+            color: #111;
+            background: var(--gold);
+            border: 1px solid var(--gold);
+
+            font-size: 15px;
+            cursor: pointer;
+
+            transition: 0.4s;
+        }
+
+        .gold-button:hover {
+            background: transparent;
+            color: var(--gold);
+            transform: translateY(-4px);
+
+            box-shadow: 0 8px 25px
+                rgba(201, 164, 92, 0.2);
+        }
+
+
+        /* =========================
+           ГЛАВНЫЙ ЭКРАН
+        ========================= */
+
+        .hero {
+            min-height: 700px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+            padding: 50px 20px;
+
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.58),
+                    rgba(0, 0, 0, 0.78)
+                ),
+                url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800")
+                center / cover no-repeat;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: heroAppear 1.5s ease;
+        }
+
+        .subtitle {
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 5px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(55px, 10vw, 110px);
+            letter-spacing: 12px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero-description {
+            color: #ddd;
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+
+        /* =========================
+           ОБЩИЕ СЕКЦИИ
+        ========================= */
+
+        .section {
+            padding: 100px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(32px, 5vw, 50px);
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 span {
+            color: var(--gold);
+        }
+
+        .section-heading > p:last-child {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+           О РЕСТОРАНЕ
+        ========================= */
+
+        .about {
+            display: flex;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .about-image {
+            width: 50%;
+            min-height: 430px;
+
+            background:
+                url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1000")
+                center / cover;
+        }
+
+        .about-content {
+            flex: 1;
+        }
+
+        .about-content h2 {
+            font-size: clamp(32px, 5vw, 48px);
+            margin-bottom: 25px;
+        }
+
+        .about-content h2 span {
+            color: var(--gold);
+        }
+
+        .about-content p:not(.subtitle) {
+            color: var(--gray);
+            line-height: 1.9;
+            margin-bottom: 18px;
+        }
+
+        .text-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--gold);
+            transition: 0.3s;
+        }
+
+        .text-link:hover {
+            letter-spacing: 2px;
+        }
+
+
+        /* =========================
+           МЕНЮ РЕСТОРАНА
+        ========================= */
+
+        .menu {
+            background: #111;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 45px;
+        }
+
+        .category-button {
+            padding: 12px 25px;
+
+            background: transparent;
+            border: 1px solid #555;
+            color: white;
+
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .category-button:hover,
+        .category-button.active {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: #111;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .dish-card {
+            background: #1b1b1b;
+            overflow: hidden;
+            transition: 0.4s;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .dish-card img {
+            display: block;
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .dish-card:hover img {
+            transform: scale(1.07);
+        }
+
+        .dish-info {
+            padding: 25px;
+        }
+
+        .dish-info h3 {
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .dish-info p {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .dish-info span {
+            color: var(--gold);
+            font-size: 21px;
+        }
+
+        .dish-card.hidden {
+            display: none;
+        }
+
+
+        /* =========================
+           ГАЛЕРЕЯ
+        ========================= */
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: 0.5s;
+            cursor: pointer;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.04);
+        }
+
+
+        /* =========================
+           БРОНИРОВАНИЕ
+        ========================= */
+
+        .reservation {
+            background: #111;
+        }
+
+        .reservation-form {
+            max-width: 550px;
+            margin: auto;
+
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .reservation-form input,
+        .reservation-form select {
+            width: 100%;
+            padding: 17px;
+
+            background: #1c1c1c;
+            color: white;
+
+            border: 1px solid #444;
+            font-size: 15px;
+        }
+
+        .reservation-form input:focus,
+        .reservation-form select:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .reservation-form select option {
+            background: #191919;
+        }
+
+        #formMessage {
+            text-align: center;
+            color: var(--gold);
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           ПОДВАЛ
+        ========================= */
+
+        .footer {
+            padding: 50px 20px;
+            text-align: center;
+
+            background: #080808;
+            border-top: 1px solid #332a1b;
+        }
+
+        .footer p {
+            color: #999;
+            margin-top: 17px;
+        }
+
+
+        /* =========================
+           АНИМАЦИИ
+        ========================= */
+
+        @keyframes heroAppear {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        html.js .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition:
+                opacity 0.8s ease,
+                transform 0.8s ease;
+        }
+
+        html.js .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        /* =========================
+           АДАПТАЦИЯ ПОД ТЕЛЕФОН
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            .navigation {
+                gap: 15px;
+            }
+
+            .navigation a {
+                font-size: 12px;
+            }
+
+            .about {
+                flex-direction: column;
+            }
+
+            .about-image {
+                width: 100%;
+            }
+
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            .header {
+                height: 75px;
+                padding: 0 5%;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .navigation {
+                display: none;
+
+                position: absolute;
+                top: 75px;
+                left: 0;
+
+                width: 100%;
+                padding: 25px;
+
+                background: #080808;
+
+                flex-direction: column;
+                align-items: center;
+                gap: 25px;
+            }
+
+            .navigation.active {
+                display: flex;
+            }
+
+            .navigation a {
+                font-size: 15px;
+            }
+
+            .hero {
+                min-height: 570px;
+            }
+
+            .hero h1 {
+                letter-spacing: 5px;
+            }
+
+            .hero-description {
+                font-size: 16px;
+            }
+
+            .section {
+                padding: 70px 6%;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid img {
+                height: 250px;
+            }
+
+            .about-image {
+                min-height: 300px;
+            }
+
+            .categories {
+                gap: 10px;
+            }
+
+            .category-button {
+                padding: 10px 16px;
+            }
+        }
+
+    </style>
 </head>
+
 
 <body>
 
-    <!-- ШАПКА САЙТА -->
+
+    <!-- =========================
+         ШАПКА
+    ========================= -->
+
     <header class="header">
-        <a href="#" class="logo">LA <span>MAISON</span></a>
+
+        <a href="#home" class="logo">
+            LA <span>MAISON</span>
+        </a>
 
         <nav class="navigation" id="navigation">
+
             <a href="#home">Главная</a>
             <a href="#about">О ресторане</a>
             <a href="#menu">Меню</a>
             <a href="#gallery">Галерея</a>
             <a href="#reservation">Бронирование</a>
+
         </nav>
 
-        <button class="menu-toggle" id="menuToggle">
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Открыть меню" aria-expanded="false">
             ☰
         </button>
+
     </header>
 
 
-    <!-- ГЛАВНЫЙ ЭКРАН -->
     <main>
+
+        <!-- =========================
+             ГЛАВНЫЙ ЭКРАН
+        ========================= -->
 
         <section class="hero" id="home">
 
             <div class="hero-content">
-                <p class="subtitle">ИСКУССТВО ЕВРОПЕЙСКОЙ КУХНИ</p>
+
+                <p class="subtitle">
+                    ИСКУССТВО ЕВРОПЕЙСКОЙ КУХНИ
+                </p>
 
                 <h1>
                     LA <span>MAISON</span>
@@ -46,26 +633,34 @@
 
                 <p class="hero-description">
                     Место, где вкус становится искусством,
-                    а каждый вечер превращается в особенное событие.
+                    а каждый вечер превращается
+                    в особенное событие.
                 </p>
 
                 <a href="#reservation" class="gold-button">
                     Забронировать столик
                 </a>
+
             </div>
 
         </section>
 
 
-        <!-- О РЕСТОРАНЕ -->
+        <!-- =========================
+             О РЕСТОРАНЕ
+        ========================= -->
+
         <section class="about section" id="about">
 
-            <div class="about-image"></div>
+            <div class="about-image reveal"></div>
 
-            <div class="about-content">
+            <div class="about-content reveal">
+
                 <p class="subtitle">НАША ФИЛОСОФИЯ</p>
 
-                <h2>Больше, чем <span>ресторан</span></h2>
+                <h2>
+                    Больше, чем <span>ресторан</span>
+                </h2>
 
                 <p>
                     La Maison — это пространство, в котором
@@ -79,47 +674,197 @@
                     вашего вечера.
                 </p>
 
-                <a href="#menu" class="text-link">Познакомиться с меню →</a>
+                <a href="#menu" class="text-link">
+                    Познакомиться с меню →
+                </a>
+
             </div>
 
         </section>
 
 
-        <!-- МЕНЮ -->
+        <!-- =========================
+             МЕНЮ
+        ========================= -->
+
         <section class="menu section" id="menu">
 
-            <div class="section-heading">
-                <p class="subtitle">ВКУС, КОТОРЫЙ ЗАПОМИНАЕТСЯ</p>
-                <h2>Наше <span>меню</span></h2>
-                <p>Избранные блюда от нашего шеф-повара</p>
+            <div class="section-heading reveal">
+
+                <p class="subtitle">
+                    ВКУС, КОТОРЫЙ ЗАПОМИНАЕТСЯ
+                </p>
+
+                <h2>
+                    Наше <span>меню</span>
+                </h2>
+
+                <p>
+                    Избранные блюда от нашего шеф-повара
+                </p>
+
             </div>
+
+
+            <!-- КАТЕГОРИИ -->
+
+            <div class="categories reveal">
+
+                <button class="category-button active"
+                    data-category="all">
+                    Все блюда
+                </button>
+
+                <button class="category-button"
+                    data-category="starters">
+                    Закуски
+                </button>
+
+                <button class="category-button"
+                    data-category="main">
+                    Основные блюда
+                </button>
+
+                <button class="category-button"
+                    data-category="desserts">
+                    Десерты
+                </button>
+
+            </div>
+
+
+            <!-- КАРТОЧКИ БЛЮД -->
 
             <div class="menu-grid">
 
-                <article class="dish-card">
-                    <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800" alt="Мясное блюдо">
+                <article class="dish-card reveal"
+                    data-category="main">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800"
+                        alt="Мясное блюдо">
+
                     <div class="dish-info">
+
                         <h3>Филе миньон</h3>
-                        <p>Нежная говядина с авторским соусом.</p>
+
+                        <p>
+                            Нежная говядина
+                            с авторским соусом.
+                        </p>
+
                         <span>2 400 ₽</span>
+
                     </div>
                 </article>
 
-                <article class="dish-card">
-                    <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=800" alt="Паста">
+
+                <article class="dish-card reveal"
+                    data-category="main">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=800"
+                        alt="Паста Карбонара">
+
                     <div class="dish-info">
+
                         <h3>Паста Карбонара</h3>
-                        <p>Итальянская паста с пармезаном.</p>
+
+                        <p>
+                            Итальянская паста
+                            с пармезаном.
+                        </p>
+
                         <span>1 200 ₽</span>
+
                     </div>
                 </article>
 
-                <article class="dish-card">
-                    <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=800" alt="Рыбное блюдо">
+
+                <article class="dish-card reveal"
+                    data-category="main">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=800"
+                        alt="Филе лосося">
+
                     <div class="dish-info">
+
                         <h3>Филе лосося</h3>
-                        <p>Лосось с овощами и сливочным соусом.</p>
+
+                        <p>
+                            Лосось с овощами
+                            и сливочным соусом.
+                        </p>
+
                         <span>1 850 ₽</span>
+
+                    </div>
+                </article>
+
+
+                <article class="dish-card reveal"
+                    data-category="starters">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1547592180-85f173990554?w=800"
+                        alt="Салат">
+
+                    <div class="dish-info">
+
+                        <h3>Салат с авокадо</h3>
+
+                        <p>
+                            Свежие овощи, авокадо
+                            и фирменная заправка.
+                        </p>
+
+                        <span>950 ₽</span>
+
+                    </div>
+                </article>
+
+
+                <article class="dish-card reveal"
+                    data-category="desserts">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800"
+                        alt="Шоколадный торт">
+
+                    <div class="dish-info">
+
+                        <h3>Шоколадный десерт</h3>
+
+                        <p>
+                            Нежный шоколадный торт
+                            с ягодами.
+                        </p>
+
+                        <span>750 ₽</span>
+
+                    </div>
+                </article>
+
+
+                <article class="dish-card reveal"
+                    data-category="starters">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800"
+                        alt="Овощной салат">
+
+                    <div class="dish-info">
+
+                        <h3>Салат Primavera</h3>
+
+                        <p>
+                            Сезонные овощи
+                            с оливковым маслом.
+                        </p>
+
+                        <span>890 ₽</span>
+
                     </div>
                 </article>
 
@@ -128,57 +873,124 @@
         </section>
 
 
-        <!-- ГАЛЕРЕЯ -->
+        <!-- =========================
+             ГАЛЕРЕЯ
+        ========================= -->
+
         <section class="gallery section" id="gallery">
 
-            <div class="section-heading">
-                <p class="subtitle">АТМОСФЕРА LA MAISON</p>
-                <h2>Наша <span>галерея</span></h2>
+            <div class="section-heading reveal">
+
+                <p class="subtitle">
+                    АТМОСФЕРА LA MAISON
+                </p>
+
+                <h2>
+                    Наша <span>галерея</span>
+                </h2>
+
+                <p>
+                    Пространство для особенных моментов
+                </p>
+
             </div>
 
+
             <div class="gallery-grid">
-                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1000" alt="Интерьер ресторана">
-                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000" alt="Зал ресторана">
-                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1000" alt="Ресторан и сервировка">
+
+                <img class="reveal"
+                    src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1000"
+                    alt="Интерьер ресторана">
+
+                <img class="reveal"
+                    src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000"
+                    alt="Зал ресторана">
+
+                <img class="reveal"
+                    src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1000"
+                    alt="Сервировка ресторана">
+
             </div>
 
         </section>
 
 
-        <!-- БРОНИРОВАНИЕ -->
-        <section class="reservation section" id="reservation">
+        <!-- =========================
+             БРОНИРОВАНИЕ
+        ========================= -->
 
-            <div class="section-heading">
-                <p class="subtitle">ВАШ ОСОБЕННЫЙ ВЕЧЕР</p>
-                <h2>Забронировать <span>столик</span></h2>
-                <p>Заполните форму, чтобы оставить заявку.</p>
+        <section class="reservation section"
+            id="reservation">
+
+            <div class="section-heading reveal">
+
+                <p class="subtitle">
+                    ВАШ ОСОБЕННЫЙ ВЕЧЕР
+                </p>
+
+                <h2>
+                    Забронировать <span>столик</span>
+                </h2>
+
+                <p>
+                    Заполните форму, чтобы оставить заявку.
+                </p>
+
             </div>
 
-            <form class="reservation-form" id="reservationForm">
 
-                <input type="text" id="name"
-                    placeholder="Ваше имя" required>
+            <form class="reservation-form reveal"
+                id="reservationForm">
 
-                <input type="tel" id="phone"
-                    placeholder="Номер телефона" required>
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Ваше имя"
+                    autocomplete="name"
+                    required>
 
-                <input type="date" id="date" required>
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Номер телефона"
+                    autocomplete="tel"
+                    required>
+
+                <input
+                    type="date"
+                    id="date"
+                    required>
+
+                <input
+                    type="time"
+                    id="time"
+                    required>
 
                 <select id="guests" required>
-                    <option value="">Количество гостей</option>
+
+                    <option value="">
+                        Количество гостей
+                    </option>
+
                     <option value="1">1 гость</option>
                     <option value="2">2 гостя</option>
                     <option value="3">3 гостя</option>
                     <option value="4">4 гостя</option>
                     <option value="5">5 гостей</option>
                     <option value="6">6 гостей</option>
+
                 </select>
 
-                <button type="submit" class="gold-button">
+
+                <button type="submit"
+                    class="gold-button">
                     Отправить заявку
                 </button>
 
-                <p id="formMessage"></p>
+                <p id="formMessage"
+                    role="status"
+                    aria-live="polite">
+                </p>
 
             </form>
 
@@ -187,19 +999,317 @@
     </main>
 
 
-    <!-- ПОДВАЛ -->
+    <!-- =========================
+         ПОДВАЛ
+    ========================= -->
+
     <footer class="footer">
 
-        <a href="#home" class="logo">LA <span>MAISON</span></a>
+        <a href="#home" class="logo">
+            LA <span>MAISON</span>
+        </a>
 
-        <p>Искусство европейской кухни</p>
+        <p>
+            Искусство европейской кухни
+        </p>
 
-        <p>© 2026 La Maison. Все права защищены.</p>
+        <p>
+            © <span id="currentYear"></span>
+            La Maison. Все права защищены.
+        </p>
 
     </footer>
 
 
-    <script src="script.js"></script>
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+        // ========================
+        // МОБИЛЬНОЕ МЕНЮ
+        // ========================
+
+        const menuToggle =
+            document.getElementById("menuToggle");
+
+        const navigation =
+            document.getElementById("navigation");
+
+        menuToggle.addEventListener("click", function() {
+
+            navigation.classList.toggle("active");
+
+            const isOpen =
+                navigation.classList.contains("active");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                isOpen
+            );
+
+            menuToggle.textContent =
+                isOpen ? "×" : "☰";
+
+        });
+
+
+        // Закрытие меню после нажатия на ссылку
+
+        const navigationLinks =
+            document.querySelectorAll(".navigation a");
+
+        navigationLinks.forEach(function(link) {
+
+            link.addEventListener("click", function() {
+
+                navigation.classList.remove("active");
+
+                menuToggle.textContent = "☰";
+
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+            });
+
+        });
+
+
+        // ========================
+        // ФИЛЬТР МЕНЮ
+        // ========================
+
+        const categoryButtons =
+            document.querySelectorAll(".category-button");
+
+        const dishes =
+            document.querySelectorAll(".dish-card");
+
+        categoryButtons.forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                // Получаем выбранную категорию
+
+                const category =
+                    button.dataset.category;
+
+                // Убираем активный класс со всех кнопок
+
+                categoryButtons.forEach(function(item) {
+
+                    item.classList.remove("active");
+
+                });
+
+                // Добавляем активный класс выбранной кнопке
+
+                button.classList.add("active");
+
+                // Показываем нужные блюда
+
+                dishes.forEach(function(dish) {
+
+                    const dishCategory =
+                        dish.dataset.category;
+
+                    if (
+                        category === "all" ||
+                        dishCategory === category
+                    ) {
+
+                        dish.classList.remove("hidden");
+
+                    } else {
+
+                        dish.classList.add("hidden");
+
+                    }
+
+                });
+
+            });
+
+        });
+
+
+        // ========================
+        // АНИМАЦИИ ПРИ ПРОКРУТКЕ
+        // ========================
+
+        document.documentElement.classList.add("js");
+
+        const animatedElements =
+            document.querySelectorAll(".reveal");
+
+        if ("IntersectionObserver" in window) {
+
+            const observer =
+                new IntersectionObserver(function(entries) {
+
+                    entries.forEach(function(entry) {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.add("visible");
+
+                            observer.unobserve(entry.target);
+
+                        }
+
+                    });
+
+                }, {
+                    threshold: 0.12
+                });
+
+            animatedElements.forEach(function(element) {
+
+                observer.observe(element);
+
+            });
+
+        } else {
+
+            animatedElements.forEach(function(element) {
+
+                element.classList.add("visible");
+
+            });
+
+        }
+
+
+        // ========================
+        // ДАТА БРОНИРОВАНИЯ
+        // ========================
+
+        const dateInput =
+            document.getElementById("date");
+
+        function getLocalDate() {
+
+            const today = new Date();
+
+            const year = today.getFullYear();
+
+            const month = String(
+                today.getMonth() + 1
+            ).padStart(2, "0");
+
+            const day = String(
+                today.getDate()
+            ).padStart(2, "0");
+
+            return `${year}-${month}-${day}`;
+
+        }
+
+        dateInput.min = getLocalDate();
+
+
+        // ========================
+        // ФОРМА БРОНИРОВАНИЯ
+        // ========================
+
+        const reservationForm =
+            document.getElementById("reservationForm");
+
+        const formMessage =
+            document.getElementById("formMessage");
+
+
+        reservationForm.addEventListener(
+            "submit",
+            function(event) {
+
+                // Отменяем перезагрузку страницы
+
+                event.preventDefault();
+
+                // Проверяем дату
+
+                if (dateInput.value < getLocalDate()) {
+
+                    formMessage.textContent =
+                        "Выберите сегодняшнюю или будущую дату.";
+
+                    return;
+
+                }
+
+                // Получаем данные
+
+                const name =
+                    document.getElementById("name").value.trim();
+
+                const phone =
+                    document.getElementById("phone").value.trim();
+
+                const date =
+                    dateInput.value;
+
+                const time =
+                    document.getElementById("time").value;
+
+                const guests =
+                    document.getElementById("guests").value;
+
+
+                // Проверяем данные
+
+                if (
+                    !name ||
+                    !phone ||
+                    !date ||
+                    !time ||
+                    !guests
+                ) {
+
+                    formMessage.textContent =
+                        "Заполните все поля!";
+
+                    return;
+
+                }
+
+
+                // Показываем результат
+
+                formMessage.textContent =
+                    "Спасибо, " + name +
+                    "! Заявка на " + date +
+                    " в " + time +
+                    " для " + guests +
+                    " гостей заполнена. " +
+                    "Для подтверждения свяжитесь с рестораном.";
+
+
+                // Очищаем форму
+
+                reservationForm.reset();
+
+                // Обновляем минимальную дату
+
+                dateInput.min = getLocalDate();
+
+            }
+
+        );
+
+
+        // ========================
+        // ТЕКУЩИЙ ГОД В ПОДВАЛЕ
+        // ========================
+
+        document.getElementById("currentYear")
+            .textContent = new Date().getFullYear();
+
+
+    </script>
 
 </body>
 </html>
